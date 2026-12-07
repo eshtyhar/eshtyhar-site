@@ -1,0 +1,39 @@
+/* Form-first lead pages (pivot watch, 7 Dec 2026: both leads came from Pakistan Meta Ads city pages). Loaded only on
+   the pages in service-pages/_build/data/local-batches.js LEAD_FIRST: the short lead form above the fold on phones,
+   a WhatsApp button and a "what you get on the free call" box. Every other page keeps site.css alone. */
+.lf-call{display:grid;gap:12px;justify-items:start;margin-top:4px;padding:16px 20px;border-radius:16px;border:1px solid rgba(183,212,42,.16);background:rgba(183,212,42,.05)}
+.lf-call .label{color:var(--green)}
+.lf-call .lf-ticks{margin:0}
+.lf-wa-now{color:var(--white)}
+.lf-quick .lf-more{grid-column:1/-1;border:1px solid #2a2a2a;border-radius:14px;padding:0 16px}
+.lf-quick .lf-more>summary{cursor:pointer;min-height:48px;display:flex;align-items:center;color:var(--gray);font-weight:600}
+.lf-quick .lf-more>summary:focus-visible{outline:2px solid var(--green);outline-offset:3px;border-radius:10px}
+.lf-quick .lf-more[open]>summary{color:var(--white)}
+.lf-quick .lf-more>summary{list-style:none;justify-content:space-between;gap:12px}
+.lf-quick .lf-more>summary::-webkit-details-marker{display:none}
+.lf-quick .lf-more>summary::after{content:"+";font-size:22px;line-height:1;color:var(--green)}
+.lf-quick .lf-more[open]>summary::after{content:"\2212"}
+/* site.css moves the card's ticks after the form on phones; inside the free-call box they stay under its label */
+.lf-call .lf-ticks{order:0}
+.lf-more-fields{display:grid;grid-template-columns:1fr 1fr;gap:clamp(18px,1.4vw,26px) 20px;padding:4px 0 16px}
+.lf-more-fields .field:last-child{grid-column:1/-1}
+.lf.is-sent>.lf-more{display:none}
+@media (max-width:699px){
+  /* the form comes straight after the page's heading and first lines: the hero's two buttons only point at it */
+  .hero:has(+ .lf-top.lf-first) .btn-row{display:none}
+  .hero:has(+ .lf-top.lf-first){padding-bottom:8px}
+  .hero:has(+ .lf-top.lf-first) .hero-copy{gap:14px}
+  .lf-sec.lf-first{padding-top:0}
+  .lf-first .lf-card{gap:12px;padding:16px}
+  /* the heading already says it is the free strategy call */
+  .lf-first .lf-card .lf-copy>.label{display:none}
+  .lf-first .lf-card .lf-copy .h2{font-size:21px}
+  .lf-first .lf-quick .field{gap:4px}
+  .lf-first .lf-quick .field input{height:48px}
+  .lf-first .lf-card .lf-call{order:2}
+  .lf-first .lf-quick{gap:12px}
+  .lf-first .lf-quick .field label{font-size:15px}
+  .lf-first .lf-quick .btn{margin-top:0}
+  .lf-more-fields{grid-template-columns:1fr}
+  .lf-wa-now{width:100%;white-space:normal;text-align:center}
+}

@@ -1,0 +1,73 @@
+# ═══════════════════════════════════════
+#  ESHTYHAR — Netlify Configuration
+# ═══════════════════════════════════════
+
+[build]
+  publish = "."
+
+# Keep links exactly as written. With Pretty URLs on, Netlify rewrote every
+# internal link to the extensionless URL (/services/seo-services) while each
+# page's canonical, og:url and sitemap entry use the .html URL, so internal
+# links pointed at non-canonical duplicates. This overrides the dashboard setting.
+[build.processing.html]
+  pretty_urls = false
+
+[[headers]]
+  for = "/sitemap.xml"
+  [headers.values]
+    Content-Type = "application/xml; charset=UTF-8"
+
+[[headers]]
+  for = "/robots.txt"
+  [headers.values]
+    Content-Type = "text/plain; charset=UTF-8"
+
+[[headers]]
+  for = "/site.webmanifest"
+  [headers.values]
+    Content-Type = "application/manifest+json; charset=UTF-8"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "DENY"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=()"
+
+[[headers]]
+  for = "*.css"
+  [headers.values]
+    # Not fingerprinted, so let browsers revalidate (cheap 304s) instead of
+    # caching a stale copy for a year. Generated pages add ?v=<hash> too.
+    Cache-Control = "public, max-age=0, must-revalidate"
+
+[[headers]]
+  for = "*.js"
+  [headers.values]
+    # Not fingerprinted, so let browsers revalidate (cheap 304s) instead of
+    # caching a stale copy for a year. Generated pages add ?v=<hash> too.
+    Cache-Control = "public, max-age=0, must-revalidate"
+
+[[headers]]
+  for = "*.png"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "*.ico"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "*.svg"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+# Real files (homepage, lead pages, assets) are served directly by Netlify.
+# This catch-all only handles genuinely unknown URLs, returning a proper 404
+# (a 200 soft-404 hurts SEO). The homepage itself is served at "/".
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 404
