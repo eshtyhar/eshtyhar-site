@@ -466,3 +466,16 @@
   });
   $$('a[data-wa-click]').forEach(function (a) { a.addEventListener('click', function () { ev('whatsapp_click', { link_location: a.getAttribute('data-wa-click') }); }); });
 })();
+/* Software email visits (Sir 2026-12-09, "add proper tracking"): a page opened from a software email carries ?r=sw<code>;
+   counted once per browser, only when JavaScript runs (link scanners don't), on the same free counter the emails use. */
+(function () {
+  'use strict';
+  try {
+    var m = /[?&]r=(sw[a-z0-9]{2,12})(?:&|$)/.exec(location.search);
+    if (!m) return;
+    var k = 'esh-r-' + m[1];
+    if (window.localStorage && localStorage.getItem(k)) return;
+    if (window.localStorage) localStorage.setItem(k, '1');
+    fetch('https://abacus.jasoncameron.dev/hit/eshtyhar-sites/' + m[1] + '-v', { mode: 'no-cors', keepalive: true }).catch(function () {});
+  } catch (e) { /* never break the page */ }
+})();
