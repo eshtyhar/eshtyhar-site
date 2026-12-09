@@ -1,0 +1,7 @@
+/* Form-first pages with a long city name (2026-12-10: Rahim Yar Khan, Dera Ghazi Khan). The name wraps the heading to a
+   third line on phones and pushed the send button under the first screen (863 px at 360x780). Loaded only on form-first
+   pages whose city name is over 12 characters, next to leadfirst.css, so no other page changes. */
+@media (max-width:699px){
+  .hero:has(+ .lf-top.lf-first) h1{font-size:32px}
+  .hero:has(+ .lf-top.lf-first) .lead{font-size:16px}
+}
