@@ -167,3 +167,13 @@
     });
   });
 })();
+/* December offer (Sir, 18 Dec 2026): from 1 Jan 2027 the free-build line goes and the button reads "Free strategy call" again. */
+(function () {
+  'use strict';
+  var b = document.querySelector('[data-dec-free-btn]');
+  if (!b || new Date().toISOString().slice(0, 10) < b.getAttribute('data-dec-end')) return;
+  b.textContent = 'Free strategy call';
+  b.setAttribute('href', '#lead');
+  b.removeAttribute('data-wa-click');
+  document.querySelectorAll('[data-dec-free]').forEach(function (e) { e.hidden = true; });
+})();

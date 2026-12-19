@@ -366,3 +366,5 @@
 .sg-two .label + .h2{margin-top:clamp(12px,1.2vw,22px)}
 .sg-two .h2 + .lead{margin-top:clamp(18px,1.6vw,28px)}
 .sg-h1 .big{text-wrap:balance}
+.sw-hero .sw-dec{max-width:880px;margin-top:14px;font-size:1.05rem}
+.sw-hero .sw-dec strong{color:inherit}
