@@ -402,27 +402,6 @@
   var ev = function (name, params) { try { if (window.gtag) window.gtag('event', name, params); } catch (x) {} };
   var params = new URLSearchParams(location.search);
   var barNeed = ['store', 'platform', 'spend'].map(function (k) { return params.get(k); }).filter(function (v) { return v && v.indexOf('Choose') !== 0; });
-  /* the standby copy (GitHub Pages) has no form service: the answers go as a ready WhatsApp or email (subject read by EDITH) */
-  var showAlt = function (form, waHref, text, where) {
-    var box = $('.lf-alt', form);
-    if (!box) {
-      box = document.createElement('div');
-      box.className = 'lf-ok lf-alt';
-      box.setAttribute('role', 'status');
-      box.innerHTML = '<p><strong>One more tap to send it.</strong> Your details are filled in, pick how they reach us:</p>' +
-        '<a class="btn btn-pink lf-alt-wa" target="_blank" rel="noopener">Send on WhatsApp</a><a class="btn btn-ghost lf-alt-mail">Send by email</a>';
-      var note = $('.form-note', form);
-      form.insertBefore(box, note && note.parentNode === form ? note : null);
-      $('.lf-alt-wa', box).addEventListener('click', function () { ev('whatsapp_click', { link_location: 'form-alt-' + where }); ev('generate_lead', { form_name: 'lead', form_location: where, lead_via: 'whatsapp' }); });
-      $('.lf-alt-mail', box).addEventListener('click', function () { ev('generate_lead', { form_name: 'lead', form_location: where, lead_via: 'email' }); });
-    }
-    var name = ((form.elements.name || {}).value || '').trim();
-    $('.lf-alt-wa', box).href = waHref + '?text=' + encodeURIComponent(text);
-    $('.lf-alt-mail', box).href = 'mailto:eshtyhar@gmail.com?subject=' + encodeURIComponent('Website lead from eshtyhar.com' + (name ? ': ' + name : '')) + '&body=' + encodeURIComponent(text);
-    box.hidden = false;
-    box.setAttribute('tabindex', '-1');
-    box.focus({ preventScroll: true });
-  };
   $$('form[data-lead]').forEach(function (form) {
     var where = form.getAttribute('data-lead');
     var pg = form.elements.page;
@@ -448,13 +427,8 @@
       if (btn) { btn.disabled = true; btn.setAttribute('aria-busy', 'true'); }
       if (err) err.hidden = true;
       fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: body })
-        .then(function (r) {
-          /* no form service on this host (the site's standby copy answers 404/405): one tap on WhatsApp or email instead of an error */
-          if (r.status === 404 || r.status === 405) return 'alt';
-          if (!r.ok) throw new Error(r.status);
-        })
-        .then(function (how) {
-          if (how === 'alt') { showAlt(form, href, waText(), where); return; }
+        .then(function (r) { if (!r.ok) throw new Error(r.status); })
+        .then(function () {
           form.classList.add('is-sent');
           if (ok) { ok.hidden = false; ok.setAttribute('tabindex', '-1'); ok.focus({ preventScroll: true }); }
           ev('generate_lead', { form_name: 'lead', form_location: where, lead_need: (form.elements.need || {}).value || '', lead_city: (form.elements.city || {}).value || '' });
@@ -465,17 +439,4 @@
     $$('.lf-wa', form).forEach(function (a) { a.addEventListener('click', function () { ev('whatsapp_click', { link_location: 'form-' + where }); }); });
   });
   $$('a[data-wa-click]').forEach(function (a) { a.addEventListener('click', function () { ev('whatsapp_click', { link_location: a.getAttribute('data-wa-click') }); }); });
-})();
-/* Software email visits (Sir 2026-12-09, "add proper tracking"): a page opened from a software email carries ?r=sw<code>;
-   counted once per browser, only when JavaScript runs (link scanners don't), on the same free counter the emails use. */
-(function () {
-  'use strict';
-  try {
-    var m = /[?&]r=(sw[a-z0-9]{2,12})(?:&|$)/.exec(location.search);
-    if (!m) return;
-    var k = 'esh-r-' + m[1];
-    if (window.localStorage && localStorage.getItem(k)) return;
-    if (window.localStorage) localStorage.setItem(k, '1');
-    fetch('https://abacus.jasoncameron.dev/hit/eshtyhar-sites/' + m[1] + '-v', { mode: 'no-cors', keepalive: true }).catch(function () {});
-  } catch (e) { /* never break the page */ }
 })();
