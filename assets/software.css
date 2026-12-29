@@ -368,3 +368,10 @@
 .sg-h1 .big{text-wrap:balance}
 .sw-hero .sw-dec{max-width:880px;margin-top:14px;font-size:1.05rem}
 .sw-hero .sw-dec strong{color:inherit}
+
+/* two-tap question (30 Dec 2026) */
+.sw-hero .sw-tap{max-width:880px;margin-top:14px}
+.sw-hero .sw-tap-q{margin:0 0 10px;font-size:1.05rem}
+.sw-hero .sw-tap-q strong{color:inherit}
+.sw-hero .sw-tap .btn-row{display:flex;flex-wrap:wrap;gap:10px;margin:0}
+.sw-hero .sw-tap .btn{min-height:44px;flex:1 1 140px;justify-content:center}
